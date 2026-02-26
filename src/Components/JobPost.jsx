@@ -39,17 +39,14 @@ function JobPost() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_BASE_URL}/post-job`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include", // for setting cookies
-          body: JSON.stringify(data),
+      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/jobs`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        credentials: "include", // for setting cookies
+        body: JSON.stringify(data),
+      });
 
       const result = await response.json();
       if (response.ok) {
